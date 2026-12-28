@@ -36,9 +36,23 @@ resource "aws_s3_bucket_versioning" "web" {
   }
 }
 
+data "aws_caller_identity" "current" {}
+
 resource "aws_kms_key" "web" {
   description         = "Encrypts the static page of Patchwork"
   enable_key_rotation = true
+  # Default key policy, written down: the account keeps the control of the
+  # key, and IAM policies decide who can use it.
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Sid       = "EnableAccountAccess"
+      Effect    = "Allow"
+      Principal = { AWS = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:root" }
+      Action    = "kms:*"
+      Resource  = "*"
+    }]
+  })
 }
 
 resource "aws_s3_bucket_server_side_encryption_configuration" "web" {

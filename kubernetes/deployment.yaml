@@ -32,7 +32,9 @@ spec:
           type: RuntimeDefault
       containers:
         - name: api
-          image: ghcr.io/patchwork/api:latest
+          # DS200005 is ignored on the next line: the demo cluster runs the
+          # newest hackathon build on purpose (as the checkov skips above).
+          image: ghcr.io/patchwork/api:latest # DevSkim: ignore DS200005
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
