@@ -40,7 +40,10 @@ JAVASCRIPT_ES_FILTER_REGEX_EXCLUDE: '(^|/)eslint\.config\.js$'
 # Skills installed by `npx skills add oxsecurity/megalinter/skills` (see
 # skills-lock.json): copies of upstream files, overwritten at each update, so
 # they are not linted here. Fix them upstream.
-FILTER_REGEX_EXCLUDE: '(^|/)(\.agents|\.claude)/'
+# web/dist and web/vendor: generated and vendored code we do not maintain.
+# web/src stays linted. Kept as a literal alternation of folders so MegaLinter
+# can forward them to the project-mode linters.
+FILTER_REGEX_EXCLUDE: '(\.agents/|\.claude/|web/dist/|web/vendor/)'
 
 # Accepted lint debt: today's errors pass, one more fails. Lower each threshold
 # as errors are fixed, and remove it at 0. Counts are from the CI run of the
