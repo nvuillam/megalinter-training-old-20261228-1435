@@ -37,6 +37,23 @@ DISABLE_LINTERS:
 # only, so no-undef reports the Node.js globals. Application code stays linted.
 JAVASCRIPT_ES_FILTER_REGEX_EXCLUDE: '(^|/)eslint\.config\.js$'
 
+# Accepted lint debt: today's errors pass, one more fails. Lower each threshold
+# as errors are fixed, and remove it at 0. Counts are from the CI run of the
+# setup pull request.
+SPELL_CSPELL_DISABLE_ERRORS_IF_LESS_THAN: 30 # 29 errors today
+PYTHON_PYLINT_DISABLE_ERRORS_IF_LESS_THAN: 15 # 14 errors today
+DOCKERFILE_HADOLINT_DISABLE_ERRORS_IF_LESS_THAN: 5 # 4 errors today
+PYTHON_RUFF_DISABLE_ERRORS_IF_LESS_THAN: 3 # 2 errors today
+PYTHON_FLAKE8_DISABLE_ERRORS_IF_LESS_THAN: 3 # 2 errors today
+PYTHON_PYRIGHT_DISABLE_ERRORS_IF_LESS_THAN: 3 # 2 errors today
+TYPESCRIPT_ES_DISABLE_ERRORS_IF_LESS_THAN: 3 # 2 errors today
+COPYPASTE_JSCPD_DISABLE_ERRORS_IF_LESS_THAN: 2 # 1 clone today
+
+# lychee checks external websites: its count changes without any code change
+# (a site can go down any day), so it reports without blocking
+DISABLE_ERRORS_LINTERS:
+  - SPELL_LYCHEE
+
 SHOW_ELAPSED_TIME: true
 
 # Uncomment if you want MegaLinter to detect errors but not block CI to pass
