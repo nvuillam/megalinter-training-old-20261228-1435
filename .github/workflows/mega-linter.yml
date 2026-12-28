@@ -107,11 +107,11 @@ jobs:
       # MegaLinter
       - name: MegaLinter
 
-        # You can override MegaLinter flavor used to have faster performances
-        # More info at https://megalinter.io/latest/flavors/
-        # Reason of the zizmor exception: .mega-linter.yml sets MEGALINTER_VERSION
-        # to beta, and the action must follow the same moving tag
-        uses: oxsecurity/megalinter@beta # zizmor: ignore[unpinned-uses]
+        # Custom flavor of Patchwork: only the linters of this repository, built
+        # by nvuillam/megalinter-custom-flavor-patchwork
+        # Reason of the zizmor exception: the image follows the moving beta tag
+        # of the custom flavor, like MegaLinter itself did before
+        uses: docker://ghcr.io/nvuillam/megalinter-custom-flavor-patchwork/megalinter-custom-flavor:beta # zizmor: ignore[unpinned-uses]
 
         id: ml
 
