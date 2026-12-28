@@ -32,6 +32,11 @@ DISABLE_LINTERS:
   - JSON_V8R
   - YAML_V8R
 
+# False positive: eslint.config.js is the CommonJS configuration of ESLint
+# itself (require, module.exports). Its globals are declared for the .ts files
+# only, so no-undef reports the Node.js globals. Application code stays linted.
+JAVASCRIPT_ES_FILTER_REGEX_EXCLUDE: '(^|/)eslint\.config\.js$'
+
 SHOW_ELAPSED_TIME: true
 
 # Uncomment if you want MegaLinter to detect errors but not block CI to pass
