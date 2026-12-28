@@ -1,5 +1,8 @@
 """Tests of test_scoring."""
 
+import importlib
+import json
+
 from patchwork.scoring import review_label, suggest_reviewers
 
 
@@ -29,9 +32,7 @@ def test_number_of_reviewers_is_configurable():
 
 def test_api_accepts_an_optional_reviewer_count(monkeypatch):
     """The API accepts an optional reviewer count."""
-    import json
-
-    from patchwork import app
+    app = importlib.import_module("patchwork.app")
 
     pulls = [(n, "Change", name) for n, name in enumerate(["a", "b", "c", "d", "e"])]
     monkeypatch.setattr(app, "find_pull_requests", lambda repo: pulls)
