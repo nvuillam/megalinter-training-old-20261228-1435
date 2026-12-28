@@ -1,0 +1,3 @@
+# Accepted exception: this image runs one command and stops, there is no
+# long-running service for a HEALTHCHECK to probe (Dockerfile check DS-0026)
+AVD-DS-0026

@@ -1,0 +1,7 @@
+# Bandit configuration used by MegaLinter (PYTHON_BANDIT)
+---
+assert_used:
+  # False positive: pytest tests are written with assert, and tests are not
+  # run with python -O. B101 stays active for the application code.
+  skips:
+    - "*/tests/*"
