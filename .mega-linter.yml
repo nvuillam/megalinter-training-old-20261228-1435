@@ -48,6 +48,21 @@ PYTHON_TY_PRE_COMMANDS:
     cwd: workspace
     venv: ty
 
+# mypy runs in its own virtualenv: install the API dependencies (pinned in
+# api/requirements.txt) and the type stubs of requests and PyYAML, so it sees
+# their types instead of reporting missing imports.
+PYTHON_MYPY_PRE_COMMANDS:
+  - command: pip install -r api/requirements.txt types-requests types-PyYAML
+    cwd: workspace
+    venv: mypy
+
+# One-line summary printed once every linter has finished. continue_if_failed
+# is true so that this message can never make the run fail.
+POST_COMMANDS:
+  - command: echo "Patchwork MegaLinter run finished, details in megalinter-reports/"
+    cwd: workspace
+    continue_if_failed: true
+
 # Uncomment if you want MegaLinter to detect errors but not block CI to pass
 # DISABLE_ERRORS: true
 
