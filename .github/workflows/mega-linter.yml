@@ -164,9 +164,13 @@ jobs:
             mega-linter.log
 
       # Send the findings of MegaLinter to the Security tab of GitHub. Not
-      # possible on pull requests from forks, their token is read-only
-      - name: Upload SARIF report to the Security tab
-        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+      # possible on pull requests from forks, their token is read-only.
+      # GitHub accepts at most 25 runs (one per linter) per upload, and a
+      # full run of the repository has more: the reports are spread over 3
+      # uploads, each with its own category. The group of a linter only depends
+      # on its name, so the alerts of a linter stay in the same category
+      - name: Split the SARIF reports in 3 groups
+        id: sarif_groups
         if: >-
           (success() || failure()) &&
           hashFiles('megalinter-reports/sarif/*.sarif') != '' &&
@@ -174,8 +178,43 @@ jobs:
             github.event_name == 'push' ||
             github.event.pull_request.head.repo.full_name == github.repository
           )
+        env:
+          GROUPS_DIR: ${{ runner.temp }}/sarif-groups
+        run: |
+          for report in megalinter-reports/sarif/*.sarif; do
+            name="$(basename "${report}")"
+            group="$(( $(printf '%s' "${name}" | cksum | cut -d' ' -f1) % 3 ))"
+            mkdir -p "${GROUPS_DIR}/${group}"
+            cp "${report}" "${GROUPS_DIR}/${group}/${name}"
+            echo "group${group}=true" >> "${GITHUB_OUTPUT}"
+          done
+
+      - name: Upload SARIF report to the Security tab (1/3)
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        if: >-
+          (success() || failure()) &&
+          steps.sarif_groups.outputs.group0 == 'true'
         with:
-          sarif_file: megalinter-reports/sarif
+          sarif_file: ${{ runner.temp }}/sarif-groups/0
+          category: megalinter-0
+
+      - name: Upload SARIF report to the Security tab (2/3)
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        if: >-
+          (success() || failure()) &&
+          steps.sarif_groups.outputs.group1 == 'true'
+        with:
+          sarif_file: ${{ runner.temp }}/sarif-groups/1
+          category: megalinter-1
+
+      - name: Upload SARIF report to the Security tab (3/3)
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        if: >-
+          (success() || failure()) &&
+          steps.sarif_groups.outputs.group2 == 'true'
+        with:
+          sarif_file: ${{ runner.temp }}/sarif-groups/2
+          category: megalinter-2
 
       # Create pull request if applicable
       # (for now works only on PR from same repository, not from forks)
