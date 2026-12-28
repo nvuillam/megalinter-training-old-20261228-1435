@@ -1,6 +1,5 @@
 """Tests of the cache and the code host client."""
 
-import pytest
 from patchwork import cache, github_client
 
 
@@ -25,8 +24,12 @@ def test_api_key_is_read_from_the_environment(monkeypatch):
 def test_api_key_is_required(monkeypatch):
     """Without the environment variable, the client fails with a clear error."""
     monkeypatch.delenv("PATCHWORK_API_KEY", raising=False)
-    with pytest.raises(RuntimeError, match="PATCHWORK_API_KEY"):
+    try:
         github_client.api_key()
+    except RuntimeError as error:
+        assert "PATCHWORK_API_KEY" in str(error)
+    else:
+        raise AssertionError("api_key() should fail without the variable")
 
 
 def test_pick_backup_reviewer_returns_one_of_them():

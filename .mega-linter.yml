@@ -48,15 +48,15 @@ FILTER_REGEX_EXCLUDE: '(\.agents/|\.claude/|web/dist/|web/vendor/)'
 # The API imports requests and yaml: install them in the environment of each
 # type checker and of pylint, which do not see the packages of the repository
 PYTHON_PYLINT_PRE_COMMANDS:
-  - command: pip install requests pyyaml pytest
+  - command: pip install requests pyyaml
     cwd: workspace
     venv: pylint
 PYTHON_PYRIGHT_PRE_COMMANDS:
-  - command: pip install requests pyyaml pytest
+  - command: pip install requests pyyaml
     cwd: workspace
     venv: pyright
 PYTHON_TY_PRE_COMMANDS:
-  - command: pip install requests pyyaml pytest
+  - command: pip install requests pyyaml
     cwd: workspace
     venv: ty
 
