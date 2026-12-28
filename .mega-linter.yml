@@ -95,3 +95,6 @@ NATIVE_LINTERS:
   - YAML_PRETTIER
   - YAML_YAMLLINT
   - TERRAFORM_TERRAFORM_FMT
+
+# Faster: no linter holds the CI for more than 3 minutes
+LINTER_TIMEOUT_SECONDS: 180
