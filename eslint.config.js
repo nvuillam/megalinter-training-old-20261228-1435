@@ -20,6 +20,8 @@ module.exports = [
     },
     rules: {
       ...tsPlugin.configs.recommended.rules,
+      // The base rule does not understand TypeScript (types, interfaces). The
+      // recommended rules above enable @typescript-eslint/no-unused-vars instead
       'no-unused-vars': 'off'
     }
   }

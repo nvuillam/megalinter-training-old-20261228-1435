@@ -1,3 +1,15 @@
 # Accepted exception: this image runs one command and stops, there is no
 # long-running service for a HEALTHCHECK to probe (Dockerfile check DS-0026)
 AVD-DS-0026
+
+# Accepted exception: the demo cluster runs the newest hackathon build on
+# purpose, so the image is not pinned to a tag (KSV013)
+AVD-KSV-0013
+
+# Accepted exception: the static demo page has no sensitive data, so S3 access
+# logging would need a second bucket for nothing (AWS-0089)
+AVD-AWS-0089
+
+# Accepted exception: the image comes from ghcr.io, the registry of the
+# Patchwork organization, and the demo cluster has no other registry (KSV125)
+AVD-KSV-0125

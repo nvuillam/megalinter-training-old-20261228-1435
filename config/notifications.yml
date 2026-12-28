@@ -1,0 +1,7 @@
+---
+# Where Patchwork posts its daily digest. Added for the demo.
+# The webhook URL contains credentials, so it is not stored here: it is read
+# from the PATCHWORK_DIGEST_WEBHOOK environment variable (see the README).
+digest:
+  enabled: true
+  hour: 9

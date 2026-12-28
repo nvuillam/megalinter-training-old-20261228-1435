@@ -22,4 +22,5 @@ jobs:
           persist-credentials: false
       - name: Run the API tests
         working-directory: api
-        run: pipx run pytest==9.1.1 -o pythonpath=.
+        # The tests import requests and yaml: install them in the environment of pytest
+        run: pipx run --spec pytest==9.1.1 --pip-args="requests pyyaml" pytest -o pythonpath=.
