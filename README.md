@@ -25,6 +25,21 @@ cd api && python -m patchwork.app octo/demo
 
 The API will receive the repository name and return the suggested reviewers.
 
+## Git hooks
+
+MegaLinter can check your work on your machine, without Docker, before each commit and push. Install the hooks once per clone:
+
+```bash
+npx mega-linter-runner@beta --install-hooks pre-commit pre-push
+```
+
+- On commit, the linters of `NATIVE_LINTERS` (in `.mega-linter.yml`) check the staged files and apply their fixes.
+- On push, they check the whole repository.
+- An error blocks the commit or the push. CI still runs every linter.
+- Requirements: Node.js and `uv`, plus Git Bash on Windows.
+- Some linters (eslint, pylint...) can run the code of the repository, so the hooks skip them until you approve the repository. Review the configuration, then run `npx mega-linter-runner@beta --approve-repo` in your terminal. The hooks name the skipped linters after `Not run:`.
+- If a hook already exists, the installer asks you to add `--force`. Your own hook is kept, and `--uninstall-hooks` puts it back.
+
 ## Configuration
 
 Secrets are never stored in the repository: they are read from environment variables.
