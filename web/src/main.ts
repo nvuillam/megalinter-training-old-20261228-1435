@@ -9,6 +9,11 @@ export function render(repo: string | null): void {
         if (list) {
             list.innerHTML = pulls.map((pull) => `<li>${pull.title} (${pull.suggestions.join(", ")})</li>`).join("")
         }
+    }).catch((error: Error) => {
+        const list = document.getElementById("pulls")
+        if (list) {
+            list.textContent = `Could not load the pull requests: ${error.message}`
+        }
     })
 }
 
