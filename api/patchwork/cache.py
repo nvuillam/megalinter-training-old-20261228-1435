@@ -10,7 +10,7 @@ _CACHE: dict[str, tuple[float, list]] = {}
 
 def cache_key(repo, author):
     """Return the cache key of a repository and an author."""
-    return hashlib.md5(f"{repo}:{author}".encode(), usedforsecurity=False).hexdigest()
+    return hashlib.sha256(f"{repo}:{author}".encode()).hexdigest()
 
 
 def load_rules(path):

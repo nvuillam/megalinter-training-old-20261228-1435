@@ -1,3 +1,7 @@
 # Accepted exception: this image runs one command and stops, there is no
 # long-running service for a HEALTHCHECK to probe (Dockerfile check DS-0026)
 AVD-DS-0026
+
+# Accepted exception: the demo cluster runs the newest hackathon build on
+# purpose, so the image is not pinned to a tag (KSV013)
+AVD-KSV-0013
