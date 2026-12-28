@@ -42,11 +42,6 @@ JAVASCRIPT_ES_FILTER_REGEX_EXCLUDE: '(^|/)eslint\.config\.js$'
 # they are not linted here. Fix them upstream.
 FILTER_REGEX_EXCLUDE: '(^|/)(\.agents|\.claude)/'
 
-# False positive: DevSkim (rule DS173237) takes the git commit hash and the
-# SHA-256 hashes that the skills tool writes in skills-lock.json for tokens.
-# Every other file stays checked.
-REPOSITORY_DEVSKIM_FILTER_REGEX_EXCLUDE: '(^|/)skills-lock\.json$'
-
 # Accepted lint debt: today's errors pass, one more fails. Lower each threshold
 # as errors are fixed, and remove it at 0. Counts are from the CI run of the
 # setup pull request.
