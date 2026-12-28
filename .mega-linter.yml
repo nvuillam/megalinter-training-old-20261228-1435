@@ -64,6 +64,10 @@ DISABLE_ERRORS_LINTERS:
 
 SHOW_ELAPSED_TIME: true
 
+# Write a SARIF report per linter in megalinter-reports/sarif, uploaded to the
+# Security tab of GitHub by the workflow
+SARIF_REPORTER: true
+
 # Uncomment if you want MegaLinter to detect errors but not block CI to pass
 # DISABLE_ERRORS: true
 

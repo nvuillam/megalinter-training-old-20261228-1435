@@ -40,6 +40,7 @@
     "pythonpath",
     "pyyaml",
     "ravi",
+    "sarif",
     "shellcheck",
     "shfmt",
     "shopt",
