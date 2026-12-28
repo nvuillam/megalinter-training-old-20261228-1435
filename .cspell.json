@@ -6,6 +6,7 @@
     "**/.pnpm-lock.json",
     ".vscode",
     "megalinter",
+    "mypy",
     "package-lock.json",
     "report"
   ],
@@ -28,6 +29,7 @@
     "kwame",
     "lindqvist",
     "megalinter",
+    "mypy",
     "nocasematch",
     "octo",
     "okonkwo",
@@ -52,6 +54,7 @@
     "tflint",
     "tomás",
     "venkataraghavan",
+    "virtualenv",
     "venv",
     "zizmor"
   ],
