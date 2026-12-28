@@ -5,6 +5,8 @@ name: MegaLinter
 
 # Trigger mega-linter at every push. Action will also be visible from
 # Pull Requests to main
+# yamllint flags the key `on` as a truthy value, but `on` is the GitHub Actions
+# keyword for the triggers and must keep this name
 on: # yamllint disable-line rule:truthy
   # Comment this line to trigger action only on pull-requests
   # (not recommended if you don't pay for GH Actions)
@@ -65,6 +67,8 @@ jobs:
           # Only define `secrets.PAT` if you fully understand the trade-off.
           token: ${{ secrets.PAT || secrets.GITHUB_TOKEN }}
           # persist-credentials: false # Comment this line and uncomment the next one if you use APPLY_FIXES
+          # Reason of the zizmor exception: APPLY_FIXES_MODE is commit, so the job
+          # pushes the fixes and needs the credentials after the checkout
           persist-credentials: true # zizmor: ignore[artipacked]
 
           # If you use VALIDATE_ALL_CODEBASE = true, you can remove this line to
@@ -103,6 +107,8 @@ jobs:
 
         # You can override MegaLinter flavor used to have faster performances
         # More info at https://megalinter.io/latest/flavors/
+        # Reason of the zizmor exception: .mega-linter.yml sets MEGALINTER_VERSION
+        # to beta, and the action must follow the same moving tag
         uses: oxsecurity/megalinter@beta # zizmor: ignore[unpinned-uses]
 
         id: ml

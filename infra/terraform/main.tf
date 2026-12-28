@@ -12,8 +12,32 @@ provider "aws" {
   region = var.region
 }
 
-# The static page of Patchwork. Public so the demo worked from any laptop.
+# The static page of Patchwork. Private: it is served through the web
+# front end, not read directly from the bucket.
 resource "aws_s3_bucket" "web" {
   bucket = "patchwork-web-demo"
-  acl    = "public-read"
+}
+
+resource "aws_s3_bucket_public_access_block" "web" {
+  bucket                  = aws_s3_bucket.web.id
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+
+resource "aws_s3_bucket_versioning" "web" {
+  bucket = aws_s3_bucket.web.id
+  versioning_configuration {
+    status = "Enabled"
+  }
+}
+
+resource "aws_s3_bucket_server_side_encryption_configuration" "web" {
+  bucket = aws_s3_bucket.web.id
+  rule {
+    apply_server_side_encryption_by_default {
+      sse_algorithm = "aws:kms"
+    }
+  }
 }
