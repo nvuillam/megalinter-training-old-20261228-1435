@@ -15,6 +15,9 @@ provider "aws" {
 # The static page of Patchwork. Private: it is served through the web
 # front end, not read directly from the bucket.
 resource "aws_s3_bucket" "web" {
+  # checkov:skip=CKV_AWS_18:Static demo page with no sensitive data, access logs would need a second bucket for nothing
+  # checkov:skip=CKV_AWS_144:Static demo page that can be rebuilt in minutes, a second region is not worth its cost
+  # checkov:skip=CKV2_AWS_62:Nothing consumes events of this bucket, the page is only read
   bucket = "patchwork-web-demo"
 }
 
