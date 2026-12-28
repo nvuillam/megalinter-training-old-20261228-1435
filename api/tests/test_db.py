@@ -1,9 +1,12 @@
+"""Tests of test_db."""
+
 import sqlite3
 
 from patchwork import db
 
 
 def make_database(path):
+    """Create a database with a few pull requests."""
     connection = sqlite3.connect(path)
     connection.execute(
         "CREATE TABLE pull_requests "
@@ -20,6 +23,7 @@ def make_database(path):
 
 
 def test_find_pull_requests_of_a_repository(tmp_path, monkeypatch):
+    """Only the open pull requests of the repository are found."""
     database = str(tmp_path / "patchwork.db")
     make_database(database)
     monkeypatch.setattr(db, "DATABASE", database)
@@ -27,6 +31,7 @@ def test_find_pull_requests_of_a_repository(tmp_path, monkeypatch):
 
 
 def test_repository_name_is_not_run_as_sql(tmp_path, monkeypatch):
+    """A repository name is a value, never SQL."""
     database = str(tmp_path / "patchwork.db")
     make_database(database)
     monkeypatch.setattr(db, "DATABASE", database)
