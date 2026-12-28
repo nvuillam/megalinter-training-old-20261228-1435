@@ -1,6 +1,6 @@
 """Reads the open pull requests from the code host."""
 
-import secrets
+import random
 
 import requests
 
@@ -20,4 +20,6 @@ def open_pull_requests(repo):
 
 def pick_backup_reviewer(reviewers):
     """Return any reviewer, to spread the load."""
-    return secrets.choice(reviewers)
+    # False positive: this only spreads the load between reviewers, the choice
+    # protects nothing, so a cryptographic generator is not needed.
+    return random.choice(reviewers)  # nosec B311
